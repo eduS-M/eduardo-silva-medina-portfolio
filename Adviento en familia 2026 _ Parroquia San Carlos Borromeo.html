@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adviento en familia 2026 | Parroquia San Carlos Borromeo</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f2;--card:#fff;--tx:#2b2430;--mut:#6b6272;--line:#e4dcd0;--acc:#5b3a8c;--acc2:#f3ecfa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17131c;--card:#221c2a;--tx:#f0ebf5;--mut:#b3a9bd;--line:#3a3145;--acc:#c4a3f0;--acc2:#2d2338}}
+:root[data-theme="dark"]{--bg:#17131c;--card:#221c2a;--tx:#f0ebf5;--mut:#b3a9bd;--line:#3a3145;--acc:#c4a3f0;--acc2:#2d2338}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,'Times New Roman',serif}
+header{background:var(--acc);color:#fff;text-align:center;padding:36px 20px 28px}
+header small{letter-spacing:.14em;text-transform:uppercase;font:600 12px/1 system-ui,sans-serif;opacity:.85}
+h1{margin:10px 0 6px;font-size:clamp(28px,6vw,42px);font-weight:600}
+header p{margin:0 auto;max-width:560px;opacity:.92}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;justify-content:center}
+nav button{font:600 14px system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top h2{margin:0;font-size:28px}
+.meta{color:var(--mut);font:14px system-ui,sans-serif}
+.btn{font:600 14px system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:18px;color:var(--acc)}
+.mat{background:var(--acc2);border-radius:12px;padding:14px 20px;font-size:15px}
+.step{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--acc));border-radius:12px;padding:14px 20px;margin:14px 0;break-inside:avoid}
+.step h3{margin:0 0 8px;font-size:19px}
+.step h3 span{display:inline-block;background:var(--c,var(--acc));color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;font:600 14px/28px system-ui,sans-serif;margin-right:8px}
+.step p{margin:6px 0}
+.r{font:700 12px system-ui,sans-serif;letter-spacing:.06em;color:var(--acc);margin-right:4px}
+.t{background:var(--acc2);border-radius:6px;padding:2px 6px}
+em.i{color:var(--mut);font-size:15px}
+.lec{border-left:3px solid var(--line);padding-left:14px;font-style:italic}
+details{margin:14px 0}
+summary{cursor:pointer;font:600 16px system-ui,sans-serif;color:var(--acc);padding:6px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mut);font:13px system-ui,sans-serif;padding:20px}
+.pn{display:none}
+@media print{header,nav,.btn,footer{display:none}body{background:#fff;color:#000;font-size:12.5pt}.pn{display:block;text-align:center;font:600 11pt system-ui}.step,.box{border-color:#999;background:#fff}details{display:block}details>*{display:block}summary{display:none}}
+</style>
+</head>
+<body>
+<header>
+<small>Parroquia San Carlos Borromeo · La Reina</small>
+<h1>Adviento en familia 2026</h1>
+<p>Un guion para encender las velas en casa, con niños y adultos. Elige la semana, léela en tu teléfono o imprímela.</p>
+</header>
+<nav id="nav" role="tablist" aria-label="Semanas de Adviento"></nav>
+<main id="main"></main>
+<footer>La Cañada 7001, La Reina · Santiago de Chile<br>Las lecturas están en versión adaptada; puedes leerlas también desde tu Biblia con la cita indicada.</footer>
+<script>
+var G=function(x){return '<p><span class="r">GUÍA</span> '+x+'</p>'},
+T=function(x){return '<p><span class="r t">TODOS</span> <b>'+x+'</b></p>'},
+I=function(x){return '<p><em class="i">'+x+'</em></p>'},
+S=function(w,x){return '<p><span class="r">'+w+'</span> '+x+'</p>'};
+var PN='<p><span class="r t">TODOS</span> <b>Padre nuestro, que estás en el cielo…</b> <em class="i">(texto completo al final)</em></p>';
+var W=[
+{id:'semana-1',n:'1° domingo',f:'29 de noviembre',v:'Morada',t:'Esperanza',c:'#5b3a8c',cita:'Isaías 2:1-5',
+lec:'Un día, la casa de Dios estará sobre el monte más alto y todos los pueblos irán hacia ella. Muchos dirán: «Vengan, subamos a la casa del Señor para que nos enseñe sus caminos y caminemos por sus senderos». Entonces las espadas se convertirán en arados y las lanzas en herramientas para cultivar la tierra. Ningún pueblo levantará armas contra otro y nadie volverá a aprender la guerra. Casa de Jacob, ven: caminemos a la luz del Señor.',
+osc:'Hay oscuridad en el mundo y a veces también en nuestro corazón. Pero Jesús viene a traer su luz.',
+ref:'Esperar no es quedarse con los brazos cruzados. Es confiar en que Dios cumple lo que promete y, mientras tanto, caminar hacia su luz. La esperanza es como esa vela pequeña: no alumbra todo, pero basta para dar el siguiente paso.',
+nin:'¿Qué estás esperando con mucha ilusión?',ad:'¿En qué situación necesito renovar mi esperanza?',
+com:'hacer una llamada o una visita a alguien que esté solo o sola.',
+ora:'Padre bueno, gracias por darnos la esperanza de que tu luz siempre vence a la oscuridad. Bendice a nuestra familia en este tiempo de espera. Haz que cada día sepamos preparar el corazón para recibir a Jesús.',
+cie:'Que el Señor nos bendiga, nos guarde y nos haga caminar en su luz.',
+gesto:'',dia:'Señor, enciende nuestra esperanza. Que nunca dejemos de confiar en ti.',rango:'29 nov – 5 dic'},
+{id:'semana-2',n:'2° domingo',f:'6 de diciembre',v:'Morada',t:'Paz',c:'#5b3a8c',cita:'Isaías 11:1-10',
+lec:'De un tronco que parecía seco brotará un retoño nuevo. Sobre él descansará el Espíritu del Señor, espíritu de sabiduría, de fortaleza y de amor a Dios. Juzgará con justicia y defenderá a los pobres. Entonces el lobo vivirá con el cordero, el leopardo descansará junto al cabrito, el ternero y el león crecerán juntos y un niño pequeño los guiará. Nadie hará daño ni destruirá en todo el monte santo, porque la tierra estará llena del conocimiento del Señor.',
+osc:'A veces en casa nos peleamos o nos enojamos. Pero Jesús viene a traernos su paz.',
+ref:'Isaías sueña con un mundo donde los que se llevan mal pueden vivir juntos. Ese sueño empieza en lugares pequeños, como nuestra casa. La paz no es que nunca haya problemas: es que, cuando los hay, sabemos hablar con cariño y pedir perdón.',
+nin:'¿A quién quieres pedirle perdón o regalarle una sonrisa esta semana?',ad:'¿Qué conflicto o rencor necesito soltar?',
+com:'pedir perdón o reconciliarnos con alguien.',
+ora:'Señor Jesús, príncipe de la paz, enséñanos a hablar con cariño, a escuchar y a perdonar. Que nuestro hogar sea un lugar donde todos se sientan en paz.',
+cie:'Que el Señor nos dé su paz hoy y todos los días.',
+gesto:'Todos se acercan a quien tengan al lado y le dicen: «Que la paz de Jesús esté contigo». Se dan la mano o un abrazo.',dia:'Señor, danos tu paz. Que en casa hablemos con cariño y sepamos perdonar.',rango:'6 – 12 dic'},
+{id:'semana-3',n:'3° domingo',f:'13 de diciembre',v:'Rosada',t:'Alegría',c:'#c2588a',cita:'Isaías 35:1-6.10',
+lec:'El desierto y la tierra seca se alegrarán, la estepa florecerá y se llenará de flores. Se verá la gloria del Señor, su esplendor. Fortalezcan las manos cansadas y den firmeza a las rodillas que tiemblan. Digan a los que tienen miedo: «Ánimo, no teman, aquí está su Dios». Entonces los ciegos verán, los sordos oirán, el cojo saltará como un ciervo y la lengua del mudo cantará. Los rescatados del Señor volverán con cantos de alegría, y la tristeza y el llanto huirán.',
+osc:'A veces estamos tristes o cansados. Pero Jesús viene a traernos una alegría que nadie nos puede quitar.',
+ref:'La alegría cristiana no es reírse todo el tiempo. Es la certeza de que Dios está cerca, incluso cuando estamos cansados. Y es una alegría que crece cuando se comparte: si hacemos feliz a otro, nuestra propia alegría se multiplica.',
+nin:'¿Qué es lo que más te hace feliz de nuestra familia?',ad:'¿Dónde he visto la alegría de Dios esta semana?',
+com:'hacer algo que alegre a otra persona: una carta, un dibujo o un detalle para un vecino.',
+ora:'Señor, llena nuestro hogar de tu alegría. Que no guardemos la felicidad solo para nosotros, sino que la compartamos con quien más la necesita.',
+cie:'Alégrense siempre en el Señor. Que su alegría sea nuestra fuerza.',
+gesto:'Todos aplauden o cantan juntos una estrofa de un villancico alegre.',dia:'Señor, llena nuestro hogar de alegría. Que la compartamos con los demás.',rango:'13 – 19 dic',
+intro:'Hoy la Iglesia nos invita a alegrarnos, porque el Señor está cerca. La vela de hoy es de otro color: rosada, como un amanecer que ya se asoma.'},
+{id:'semana-4',n:'4° domingo',f:'20 de diciembre',v:'Morada',t:'Amor',c:'#5b3a8c',cita:'Isaías 7:10-14',
+lec:'El Señor habló al rey Acaz y le dijo: «Pide una señal a tu Dios, lo más profundo o lo más alto que quieras». Acaz respondió: «No pediré nada, no quiero poner a prueba al Señor». Entonces Isaías dijo: «Escuchen, casa de David. ¿No les basta cansar a los hombres, que ahora también cansan a mi Dios? Por eso el Señor mismo les dará una señal: la joven concebirá y dará a luz un hijo, y le pondrá por nombre Emmanuel», que significa «Dios con nosotros».',
+osc:'Ya hay mucha luz en la mesa, pero falta la más grande: Jesús, que viene a quedarse con nosotros.',
+ref:'Emmanuel quiere decir «Dios con nosotros». Dios no se queda lejos mirando desde el cielo: decide hacerse uno de nosotros, nacer en una familia y vivir entre las personas. Eso es amor: estar presente. Así podemos amarnos también en casa, estando cerca del otro cuando nos necesita.',
+nin:'¿Cómo puedes demostrar amor a alguien de tu familia esta semana?',ad:'¿A quién necesito amar con más paciencia o ternura?',
+com:'compartir algo con quien más lo necesita: alimentos, juguetes, ropa o tiempo.',
+ora:'Señor Jesús, Dios con nosotros, enséñanos a amar como tú amas. Ya estás muy cerca y te esperamos con el corazón abierto.',
+cie:'Que el amor de Dios nos una y nos prepare para recibirlo.',
+gesto:'Cada persona le dice a quien está a su derecha una frase de cariño: «Me gusta de ti que…».',dia:'Señor, enséñanos a amar como tú. Ya estás muy cerca y te esperamos.',rango:'20 – 24 dic',
+intro:'Ya casi llegamos. Esta es la última vela antes de la Navidad. Hoy encendemos la luz del amor.'}
+];
+var ant=['','la esperanza','la paz','la alegría'];
+function sunday(w,i){
+ var s=[];
+ s.push(['Bienvenida',G('En el nombre del Padre, del Hijo y del Espíritu Santo.')+T('Amén.')+G(w.intro||(i==0?'Hoy empieza el Adviento. Adviento quiere decir «venida»: nos preparamos para recibir a Jesús. Durante cuatro semanas iremos encendiendo una luz más, hasta que llegue la gran luz de la Navidad.':'Seguimos caminando hacia la Navidad. Antes de encender la luz de hoy, recordemos cómo nos fue con nuestro compromiso de la semana pasada.'))+(i>0?I('Cada uno cuenta brevemente cómo le fue. Sin juzgar, solo compartir.'):'')]);
+ s.push(['Gesto de la oscuridad',I('Un niño apaga las luces principales de la sala.'+(i>0?' Se encienden las velas de las semanas anteriores.':''))+S('NIÑO/A',w.osc)+(i>0?T('Ven, Señor Jesús.'):'')]);
+ s.push(['Lectura: '+w.cita,I('El lector se pone de pie.')+S('LECTOR/A','Lectura del libro del profeta Isaías.')+'<p class="lec">'+w.lec+'</p>'+S('LECTOR/A','Palabra de Dios.')+T('Te alabamos, Señor.')]);
+ s.push(['Reflexión del guía',G(w.ref)]);
+ s.push(['Encendido de la vela',I('El encendedor o encendedora, con ayuda de un adulto, enciende la vela '+(w.v=='Rosada'?'rosada.':'morada de esta semana.'))+S('ENCENDEDOR/A','Encendemos la vela de '+(w.t=='Esperanza'?'la esperanza':w.t=='Paz'?'la paz':w.t=='Alegría'?'la alegría':'el amor')+'.')+T('¡Ven, Señor Jesús, ilumina nuestro hogar!')]);
+ s.push(['Conversación en familia',I('Cada persona responde con una frase.')+'<p><b>Niños:</b> '+w.nin+'</p><p><b>Adultos:</b> '+w.ad+'</p>']);
+ if(w.gesto)s.push(['Gesto de '+w.t.toLowerCase(),I(w.gesto)]);
+ s.push(['Compromiso de la semana',G('Esta semana nos comprometemos a '+w.com)+I('Cada uno escribe o dibuja su compromiso en un papelito y lo deja en la cajita.')]);
+ s.push(['Oración final',G(w.ora)+PN]);
+ s.push(['Cierre',G(w.cie)+T('Amén.')+I('Se canta un villancico, se apagan las velas con un adulto y todos se dan un abrazo.')]);
+ return s}
+var NAV={id:'navidad',n:'Navidad',f:'25 de diciembre',v:'Blanca central',t:'Gratitud',c:'#b8892b'};
+function navidad(){
+ var s=[];
+ s.push(['Bienvenida',G('En el nombre del Padre, del Hijo y del Espíritu Santo.')+T('Amén.')+G('Hoy se cumple la espera. La noche fue larga, pero la luz ha llegado.')+T('¡Gloria a Dios en el cielo y paz en la tierra a los que él ama!')]);
+ s.push(['Recuerdo del camino',I('Se apagan las luces principales. Cuatro personas, una por vela, la encienden y dicen su frase.')+'<p>1. Encendemos la esperanza que nos sostuvo.<br>2. Encendemos la paz que buscamos.<br>3. Encendemos la alegría que compartimos.<br>4. Encendemos el amor que nos une.</p>'+T('Gracias, Señor, por estas luces.')]);
+ s.push(['Encendido de la vela blanca',I('El niño más pequeño de la casa enciende la vela blanca, con ayuda de un adulto.')+G('Esta vela blanca es Jesús, la luz que ninguna oscuridad puede apagar.')+T('Cristo, luz del mundo, bienvenido a nuestra casa.')]);
+ s.push(['Lectura: Lucas 2:1-14',I('Mientras se lee, un niño puede colocar al niño Jesús en el pesebre.')+S('LECTOR/A','Lectura del santo Evangelio según san Lucas.')+'<p class="lec">En aquellos días, el emperador Augusto mandó hacer un censo y cada uno tuvo que ir a inscribirse a su ciudad. José, que era de la familia de David, subió desde Nazaret hasta Belén, con María, su esposa, que esperaba un hijo. Mientras estaban allí, le llegó el momento de dar a luz. Tuvo a su hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre, porque no había lugar para ellos en la posada.<br><br>En aquella región había unos pastores que pasaban la noche al aire libre cuidando sus rebaños. De pronto, un ángel del Señor se les apareció y la gloria de Dios los envolvió con su luz. Sintieron mucho miedo, pero el ángel les dijo: «No teman, les traigo una buena noticia, una gran alegría para todo el pueblo: hoy, en la ciudad de David, les ha nacido un Salvador, que es el Mesías, el Señor. Esta será la señal: encontrarán a un niño envuelto en pañales y acostado en un pesebre».<br><br>De pronto, junto al ángel apareció una multitud del ejército celestial que alababa a Dios diciendo: «Gloria a Dios en el cielo y en la tierra paz a los hombres que él ama».</p>'+S('LECTOR/A','Palabra del Señor.')+T('Gloria a ti, Señor Jesús.')]);
+ s.push(['Reflexión del guía',G('Dios podría haber venido con poder y fama, pero eligió nacer pequeño, en un establo, entre gente sencilla. Los primeros en saberlo fueron unos pastores. Eso nos dice que Jesús llega a las casas humildes y a los corazones abiertos. Hoy llega a la nuestra.')]);
+ s.push(['Momento individual de gratitud','<p><em class="i">Es el centro del rito. Se hace con calma y en silencio entre una intervención y otra.</em></p><ol><li>Cada persona toma su velita, la enciende de la vela blanca y la sostiene en sus manos.</li><li>Por turnos, empezando por el más pequeño, cada uno dice en voz alta, o lee de su papelito: <b>«Señor, te doy gracias por…»</b></li><li>Al terminar, coloca su velita junto a la vela blanca y todos responden: <b>«Gracias, Señor»</b>.</li><li>Quien lo desee puede agradecer a otro miembro de la familia, mirándolo a los ojos: <b>«Hoy te doy gracias a ti por…»</b></li></ol>'+I('Si alguien es tímido, puede entregar su papelito al guía o decirlo en voz baja. Nadie está obligado a hablar.')]);
+ s.push(['Oración de acción de gracias',G('Dios de la vida, gracias por tu luz, por el regalo de Jesús y por cada persona sentada en esta mesa. Gracias por lo que nos diste y también por lo que nos enseñó la dificultad. Gracias por los que están y por los que recordamos con cariño aunque no estén. Que esta luz no se apague en nuestro hogar durante todo el año que viene.')+T('Amén.')+PN]);
+ s.push(['Bendición de los hijos',I('Los padres o adultos presentes hacen la señal de la cruz en la frente de cada niño y dicen:')+S('ADULTO','Que Dios te bendiga, te cuide y te dé su paz.')+T('Amén.')+I('Los niños pueden bendecir también a sus padres y abuelos con el mismo gesto.')]);
+ s.push(['Cierre',G('¡Feliz Navidad! Que Jesús, luz del mundo, ilumine nuestro hogar.')+T('¡Feliz Navidad!')+I('Se canta «Noche de paz» u otro villancico y se comparte la cena. La vela blanca puede quedar encendida durante la cena, siempre con supervisión de un adulto.')]);
+ return s}
+var DAY='<div class="box"><h3>Oración diaria al encender la vela</h3><p><em class="i">Menos de dos minutos, cada día con las velas de la semana. Cada día enciende una persona distinta, siempre con un adulto al lado.</em></p>'+S('ENCENDEDOR/A','Señor Jesús, enciendo esta luz para recordar que vienes.')+T('Ven, Señor Jesús.')+G('Gracias por este día, por nuestra familia y por el pan de nuestra mesa.')+'<p><b>Acción de gracias:</b> cada persona dice «Hoy doy gracias por ______».</p>';
+function render(id){
+ var w=W.filter(function(x){return x.id==id})[0],isN=!w,i=W.indexOf(w),h='',d=isN?NAV:w,steps=isN?navidad():sunday(w,i);
+ h+='<div class="pn">Adviento en familia 2026 · Parroquia San Carlos Borromeo</div><div class="top"><div><h2 style="color:'+d.c+'">'+(isN?'Navidad · Vela blanca':d.n+' de Adviento · '+d.t)+'</h2><div class="meta">'+d.f+' · Vela '+d.v.toLowerCase()+'</div></div><button class="btn" onclick="window.print()">Imprimir o guardar en PDF</button></div>';
+ h+='<div class="mat"><b>Materiales:</b> '+(isN?'la corona con las cuatro velas y la vela blanca al centro, una velita por persona, papelitos con las gratitudes, el pesebre con el espacio del niño Jesús vacío, la Biblia y fósforos.':'la corona con sus velas, fósforos, una Biblia, la cajita de compromisos, papelitos y lápices de colores.')+'<br><b>Roles:</b> guía (adulto), lector o lectora, encendedor o encendedora (un niño con un adulto al lado) y todos. Se rotan cada semana. Los niños nunca encienden ni apagan velas solos.</div>';
+ steps.forEach(function(p,k){h+='<section class="step" style="--c:'+d.c+'"><h3><span>'+(k+1)+'</span>'+p[0]+'</h3>'+p[1]+'</section>'});
+ if(!isN){h+=DAY+'<p><b>Línea especial de esta semana</b> (antes del «Amén»): '+w.dia+'</p><p><em class="i">Pistas para la acción de gracias: lunes, una persona que me cuidó · martes, algo que comí y disfruté · miércoles, algo bonito que vi · jueves, un amigo o amiga · viernes, algo que aprendí · sábado, un momento de risa · domingo, algo de la familia que nos hace felices.</em></p></div>';
+  h+='<p class="meta">Días de oración diaria: '+w.rango+'</p>'}
+ h+='<details><summary>Padre nuestro</summary><div class="box"><p>Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p></div></details>';
+ document.getElementById('main').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.setAttribute('aria-selected',b.dataset.id==id)});
+ window.scrollTo(0,0)}
+var nav=document.getElementById('nav');
+W.concat([NAV]).forEach(function(x){var b=document.createElement('button');b.dataset.id=x.id;b.setAttribute('role','tab');b.innerHTML='<i style="background:'+x.c+'"></i>'+x.n+(x.id=='navidad'?'':' · '+x.t);b.onclick=function(){location.hash=x.id};nav.appendChild(b)});
+function go(){var h=location.hash.slice(1);render(['navidad'].concat(W.map(function(x){return x.id})).indexOf(h)>=0?h:'semana-1')}
+window.addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
