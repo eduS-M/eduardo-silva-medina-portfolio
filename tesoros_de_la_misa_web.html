@@ -264,7 +264,7 @@ document.getElementById('w').innerHTML=cp(1,'Hoja A (por fuera)')+ext(1,'El sagr
 /* ==== CONFIGURACIÓN SEMANAL ====
    Cambia este número cada semana: cuántas cápsulas están publicadas (1 a 11).
    Para revisar todas antes de publicar, abre la página con ?todas=1 al final de la dirección. */
-var CAPSULAS_PUBLICADAS = 2;
+var CAPSULAS_PUBLICADAS = 3;
 /* =============================== */
 var N=(new URLSearchParams(location.search)).has('todas')?11:CAPSULAS_PUBLICADAS;
 var wrap=document.getElementById('w'),pgs=[].slice.call(wrap.querySelectorAll('.pg')),cur=0,modo='uno';
